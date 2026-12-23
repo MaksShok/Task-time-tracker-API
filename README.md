@@ -24,9 +24,9 @@
 
 - Java 21
 - Spring Boot 3.5.13
-- MyBatis
+- Hibernate
 - Maven
-- H2 (встроенная БД)
+- PostgreSQL
 - JUnit 5 + Mockito (unit-тесты)
 - Валидация входных данных через Bean Validation в контроллерах
 - Глобальная обработка ошибок через `@RestControllerAdvice`
