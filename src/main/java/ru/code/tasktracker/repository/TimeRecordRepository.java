@@ -11,11 +11,11 @@ import java.util.List;
 public interface TimeRecordRepository extends JpaRepository<TimeRecord, Long>
 {
     @Query("""
-            select tr from time_records tr
-            where tr.employeeId =: employeeId
-                and tr.startDateTime >= startDateTime
-                and tr.endDateTime <= endDateTime
-            """)
+    SELECT tr FROM TimeRecord tr
+    WHERE tr.employeeId = :employeeId
+        AND tr.startDateTime >= :startDateTime
+        AND tr.endDateTime <= :endDateTime
+    """)
     List<TimeRecord> findTimeRecordsByEmployeeAndPeriod(
             @Param("employeeId") Long employeeId,
             @Param("startDateTime") LocalDateTime startDateTime,

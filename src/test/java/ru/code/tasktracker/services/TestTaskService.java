@@ -12,8 +12,8 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ru.code.tasktracker.dto.CreateTaskRequestInfo;
 import ru.code.tasktracker.exception.ObjectProcessingException;
-import ru.code.tasktracker.mapper.TaskMapper;
 import ru.code.tasktracker.models.task.Task;
+import ru.code.tasktracker.repository.TaskRepository;
 
 import java.util.stream.Stream;
 
@@ -24,7 +24,7 @@ class TestTaskService
     private TaskService service;
 
     @Mock
-    private TaskMapper mapper;
+    private TaskRepository repository;
 
     static Stream<Arguments> provideTestTasks()
     {
