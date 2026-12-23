@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import ru.code.tasktracker.dto.ApiResponse;
 import ru.code.tasktracker.dto.CreateTimeRecordRequestInfo;
 import ru.code.tasktracker.dto.GetTimeRecordsPeriodRequestInfo;
+import ru.code.tasktracker.dto.TimeRecordResponseInfo;
 import ru.code.tasktracker.exception.ValidationFailedException;
 import ru.code.tasktracker.models.timerecord.TimeRecord;
 import ru.code.tasktracker.services.TimeRecordService;
@@ -43,7 +44,7 @@ public class TimeRecordController extends BaseController
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<TimeRecord>>> getTimeRecordsByPeriod(
+    public ResponseEntity<ApiResponse<List<TimeRecordResponseInfo>>> getTimeRecordsByPeriod(
             @Valid @ModelAttribute GetTimeRecordsPeriodRequestInfo requestInfo,
             BindingResult valid)
     {
@@ -56,8 +57,17 @@ public class TimeRecordController extends BaseController
                 requestInfo.getEndDate()
         );
 
+        var responseRecords = records.stream().map(record -> new TimeRecordResponseInfo(
+                        record.getId(),
+                        record.getEmployeeId(),
+                        record.getTask().getId(),
+                        record.getStartDateTime(),
+                        record.getEndDateTime(),
+                        record.getWorkDescription()
+                )).toList();
+
         String message = "Found " + records.size() + " time record(s)";
-        return toResponse(HttpStatus.OK, records, message);
+        return toResponse(HttpStatus.OK, responseRecords, message);
     }
 
     @Override

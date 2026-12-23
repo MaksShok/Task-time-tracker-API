@@ -17,25 +17,20 @@ public class GetTimeRecordsPeriodRequestInfo
     @NotNull(message = "End date must not be null")
     private LocalDateTime endDate;
 
-    public GetTimeRecordsPeriodRequestInfo(
-            Long employeeId,
-            LocalDateTime startDate,
-            LocalDateTime endDate)
-    {
-        this.employeeId = employeeId;
-        this.startDate = startDate;
-        this.endDate = endDate;
-    }
+    public GetTimeRecordsPeriodRequestInfo() {}
 
     public Long getEmployeeId() {
         return employeeId;
     }
+    public void setEmployeeId(Long employeeId) {this.employeeId = employeeId;}
 
     public LocalDateTime getStartDate() {
         return startDate;
     }
+    public void setStartDate(LocalDateTime startDate) {this.startDate = startDate;}
 
     public LocalDateTime getEndDate() {
         return endDate;
     }
+    public void setEndDate(LocalDateTime endDate) {this.endDate = endDate;}
 }
