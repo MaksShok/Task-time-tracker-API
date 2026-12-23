@@ -10,11 +10,11 @@ public class CreateTimeRecordRequestInfo
 {
     @NotNull(message = "Employee ID must not be null")
     @Positive(message = "Employee ID must be positive")
-    private long employeeId;
+    private Long employeeId;
 
     @NotNull(message = "Task ID must not be null")
     @Positive(message = "Task ID must be positive")
-    private long taskId;
+    private Long taskId;
 
     @NotNull(message = "Start time must not be null")
     private LocalDateTime startTime;
@@ -25,41 +25,38 @@ public class CreateTimeRecordRequestInfo
     @Size(max = 500)
     private String workDescription;
 
-    public CreateTimeRecordRequestInfo(
-            long employeeId,
-            long taskId,
-            LocalDateTime startTime,
-            LocalDateTime endTime,
-            String workDescription)
-    {
-        this.employeeId = employeeId;
-        this.taskId = taskId;
-        this.startTime = startTime;
-        this.endTime = endTime;
-        this.workDescription = workDescription;
-    }
+    public CreateTimeRecordRequestInfo() {}
 
-    public long getEmployeeId() {
+//    public CreateTimeRecordRequestInfo(
+//            Long employeeId,
+//            Long taskId,
+//            LocalDateTime startTime,
+//            LocalDateTime endTime,
+//            String workDescription)
+//    {
+//        this.employeeId = employeeId;
+//        this.taskId = taskId;
+//        this.startTime = startTime;
+//        this.endTime = endTime;
+//        this.workDescription = workDescription;
+//    }
+
+    public Long getEmployeeId() {
         return employeeId;
     }
-
     public void setEmployeeId(Long employeeId) {
         this.employeeId = employeeId;
     }
 
-    public long getTaskId() {
-        return taskId;
-    }
+    public Long getTaskId() {return taskId;}
+    public void setTaskId(Long taskId) {this.taskId = taskId;}
 
-    public LocalDateTime getStartTime() {
-        return startTime;
-    }
+    public LocalDateTime getStartTime() {return startTime;}
+    public void setStartTime(LocalDateTime startTime) {this.startTime = startTime;}
 
-    public LocalDateTime getEndTime() {
-        return endTime;
-    }
+    public LocalDateTime getEndTime() {return endTime;}
+    public void setEndTime(LocalDateTime endTime) {this.endTime = endTime;}
 
-    public String getWorkDescription() {
-        return workDescription;
-    }
+    public void setWorkDescription(String workDescription) {this.workDescription = workDescription;}
+    public String getWorkDescription() {return workDescription;}
 }

@@ -50,6 +50,7 @@ public class TimeRecordService
         return record;
     }
 
+    @Transactional()
     public List<TimeRecord> getTimeRecordsByPeriod(Long employeeId,
             LocalDateTime startDateTime, LocalDateTime endDateTime)
     {
