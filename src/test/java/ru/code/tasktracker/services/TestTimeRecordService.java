@@ -10,8 +10,8 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ru.code.tasktracker.dto.CreateTimeRecordRequestInfo;
-import ru.code.tasktracker.mapper.TaskMapper;
 import ru.code.tasktracker.models.timerecord.TimeRecord;
+import ru.code.tasktracker.repository.TimeRecordRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -29,7 +29,7 @@ class TestTimeRecordService
     private TaskService taskService;
 
     @Mock
-    private TaskMapper mapper;
+    private TimeRecordRepository repository;
 
     static Stream<Arguments> provideValidTimeRecords()
     {
@@ -54,7 +54,7 @@ class TestTimeRecordService
             TimeRecord record = invocation.getArgument(0);
             record.setId(42);
             return null;
-        }).when(mapper).insertTimeRecord(Mockito.any(TimeRecord.class));
+        }).when(repository).insertTimeRecord(Mockito.any(TimeRecord.class));
 
         var result = service.createTimeRecord(request);
 

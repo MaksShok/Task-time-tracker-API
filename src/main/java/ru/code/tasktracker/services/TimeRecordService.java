@@ -4,8 +4,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.code.tasktracker.dto.CreateTimeRecordRequestInfo;
 import ru.code.tasktracker.exception.ObjectProcessingException;
-import ru.code.tasktracker.mapper.TaskMapper;
 import ru.code.tasktracker.models.timerecord.TimeRecord;
+import ru.code.tasktracker.repository.TimeRecordRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -14,22 +14,18 @@ import java.util.List;
 public class TimeRecordService
 {
     private final TaskService taskService;
-    private final TaskMapper mapper;
+    private final TimeRecordRepository repository;
 
-    public TimeRecordService(TaskService taskService, TaskMapper mapper)
+    public TimeRecordService(TaskService taskService, TimeRecordRepository repository)
     {
         this.taskService = taskService;
-        this.mapper = mapper;
+        this.repository = repository;
     }
 
-    @Transactional(readOnly = true)
+    @Transactional()
     public TimeRecord createTimeRecord(CreateTimeRecordRequestInfo requestInfo)
     {
-        long taskId = requestInfo.getTaskId();
-        if (!taskService.isTaskExists(taskId))
-        {
-            throw new IllegalArgumentException("Task with id: {"+ taskId + "}not exists for create time-record");
-        }
+        var task = taskService.getTaskById(requestInfo.getTaskId());
 
         var startDateTime = requestInfo.getStartTime();
         var endDateTime = requestInfo.getEndTime();
@@ -38,31 +34,30 @@ public class TimeRecordService
             throw new IllegalArgumentException("Invalid time-record range");
         }
 
-        var record = new TimeRecord();
-        record.setTaskId(taskId);
-        record.setEmployeeId(requestInfo.getEmployeeId());
-        record.setStartDateTime(startDateTime);
-        record.setEndDateTime(endDateTime);
-        record.setWorkDescription(requestInfo.getWorkDescription());
+        var record = new TimeRecord(
+                task,
+                requestInfo.getEmployeeId(),
+                startDateTime,
+                endDateTime,
+                requestInfo.getWorkDescription()
+        );
 
-        mapper.insertTimeRecord(record);
+        repository.save(record);
 
-        if (record.getId() <= 0)
+        if (record.getId() == null)
             throw new ObjectProcessingException("Time record id was not generated");
 
         return record;
     }
 
-    public List<TimeRecord> getTimeRecordsByPeriod(
-            long employeeId,
-            LocalDateTime startDateTime,
-            LocalDateTime endDateTime)
+    public List<TimeRecord> getTimeRecordsByPeriod(Long employeeId,
+            LocalDateTime startDateTime, LocalDateTime endDateTime)
     {
         if (startDateTime.isAfter(endDateTime))
         {
             throw new IllegalArgumentException("Invalid time-record range");
         }
 
-        return mapper.findTimeRecordsByEmployeeAndPeriod(employeeId, startDateTime, endDateTime);
+        return repository.findTimeRecordsByEmployeeAndPeriod(employeeId, startDateTime, endDateTime);
     }
 }

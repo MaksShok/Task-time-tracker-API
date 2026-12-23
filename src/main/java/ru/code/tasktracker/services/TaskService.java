@@ -1,43 +1,43 @@
 package ru.code.tasktracker.services;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ru.code.tasktracker.dto.CreateTaskRequestInfo;
 import ru.code.tasktracker.exception.ObjectProcessingException;
-import ru.code.tasktracker.mapper.TaskMapper;
 import ru.code.tasktracker.models.task.Task;
 import ru.code.tasktracker.models.task.TaskStatus;
+import ru.code.tasktracker.repository.TaskRepository;
 
 @Service
 public class TaskService
 {
-    private final TaskMapper mapper;
+    private final TaskRepository repository;
 
-    public TaskService(TaskMapper mapper)
+    public TaskService(TaskRepository repository)
     {
-        this.mapper = mapper;
+        this.repository = repository;
     }
 
+    @Transactional
     public Task createTask(CreateTaskRequestInfo taskInfo)
     {
         var task = new Task(taskInfo.getName(), taskInfo.getDescription());
-        mapper.insert(task);
+        repository.save(task);
 
-        if (task.getId() <= 0)
+        if (task.getId() == null)
             throw new ObjectProcessingException("Task id was not generated");
 
         return task;
     }
 
+    @Transactional(readOnly = true)
     public Task getTaskById(long id)
     {
-        var task = mapper.findById(id);
-
-        if (task == null)
-            throw new IllegalArgumentException("Task not found: " + id);
-
-        return task;
+        return repository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Task not found: " + id));
     }
 
+    @Transactional
     public Task updateTaskStatus(long id, TaskStatus status)
     {
         if (status == null)
@@ -45,14 +45,14 @@ public class TaskService
 
         var task = getTaskById(id);
 
-        mapper.updateStatus(id, status);
         task.setStatus(status);
 
         return task;
     }
 
+    @Transactional(readOnly = true)
     public Boolean isTaskExists(long id)
     {
-        return mapper.existsById(id) != null;
+        return repository.existsById(id);
     }
 }

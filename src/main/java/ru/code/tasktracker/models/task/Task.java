@@ -1,11 +1,26 @@
 package ru.code.tasktracker.models.task;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "tasks")
 public class Task
 {
-    private long id = -1;
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private Long id;
+
+    @Column(name = "name", nullable = false)
     private String name;
+
+    @Column(name = "description", length = 1000)
     private String description;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 30)
     private TaskStatus status;
+
+    protected Task() {}
 
     public Task(String name, String description)
     {
@@ -14,16 +29,14 @@ public class Task
         this.status = TaskStatus.NEW;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
-
-    public void setId(long id) { this.id = id; }
+    public void setId(Long id) { this.id = id; }
 
     public String getName() {
         return name;
     }
-
     public void setName(String name) {
         this.name = name;
     }
@@ -31,7 +44,6 @@ public class Task
     public String getDescription() {
         return description;
     }
-
     public void setDescription(String description) {
         this.description = description;
     }
@@ -39,7 +51,6 @@ public class Task
     public TaskStatus getStatus() {
         return status;
     }
-
     public void setStatus(TaskStatus status) {
         this.status = status;
     }
@@ -53,18 +64,6 @@ public class Task
                 ", description='" + description + '\'' +
                 ", status=" + status +
                 '}';
-    }
-
-    @Override
-    public boolean equals(Object o)
-    {
-        if (this == o) return true;
-        if (!(o instanceof Task)) return false;
-        Task task = (Task) o;
-        return id == task.id
-                && name == task.name
-                && description == task.description
-                && status == task.status;
     }
 }
 
